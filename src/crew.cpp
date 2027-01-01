@@ -15,7 +15,7 @@ using scene::Face;
 TFT_eSPI lcd;
 TFT_eSprite strip(&lcd);
 constexpr int band=32;
-constexpr uint16_t dark=0x10e4, green=0x3fee, ink=0x0842, steel=0x7410;
+constexpr uint16_t dark=TFT_BLACK, cyan=TFT_CYAN, green=0x3fee, ink=0x0842, steel=0x7410;
 constexpr uint16_t blue=0x2b71, yellow=0xff05, orange=0xfba0, white=0xe73c;
 
 crew::Plan plan;
@@ -31,18 +31,17 @@ template<class Canvas>
 void bar(Canvas &out,const Point *v,int x,int y) {
     for(int i=1;i<5;++i)
         out.fillTriangle(x+v[0].x,y+v[0].y,x+v[i].x,y+v[i].y,
-                         x+v[i+1].x,y+v[i+1].y,TFT_WHITE);
+                         x+v[i+1].x,y+v[i+1].y,cyan);
     for(int i=0;i<6;++i) {
         const auto &end=v[(i+1)%6];
-        out.drawLine(x+v[i].x,y+v[i].y,x+end.x,y+end.y,green);
+        out.drawLine(x+v[i].x,y+v[i].y,x+end.x,y+end.y,cyan);
     }
 }
 
 template<class Canvas>
 void colon(Canvas &out,int y0,int rows,bool on) {
     for(int y : {100,130}) if(y+4>=y0 && y-4<y0+rows) {
-        out.fillCircle(160,y-y0,4,on?green:dark);
-        if(on) out.fillCircle(160,y-y0,3,TFT_WHITE);
+        out.fillCircle(160,y-y0,4,on?cyan:dark);
     }
 }
 
@@ -63,7 +62,7 @@ void field(Canvas &out,int x,const char *text) {
         int id=*text==':'?10:*text=='/'?11:*text=='-'?12:*text-'0';
         for(int row=0;row<7;++row) for(int col=0;col<5;++col)
             if(readout::glyphs[id][row] & (16>>col))
-                out.fillRect(x+2*col,11+3*row,2,3,TFT_WHITE);
+                out.fillRect(x+2*col,11+3*row,2,3,TFT_SKYBLUE);
     }
 }
 
